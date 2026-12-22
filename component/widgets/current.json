@@ -1,0 +1,102 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:widget.current.name",
+  "dataSources": [
+    {
+      "id": "forecast",
+      "operation": "forecast",
+      "input": {}
+    }
+  ],
+  "actions": [],
+  "layout": [
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "stat",
+          "title": "@l10n:weather.temp",
+          "fields": [
+            "temp"
+          ],
+          "source": "forecast",
+          "columns": {
+            "temp": {
+              "label": "@l10n:weather.temp"
+            }
+          }
+        },
+        {
+          "type": "stat",
+          "title": "@l10n:weather.unit",
+          "fields": [
+            "unit"
+          ],
+          "source": "forecast",
+          "columns": {
+            "unit": {
+              "label": "@l10n:weather.unit"
+            }
+          }
+        },
+        {
+          "type": "stat",
+          "title": "@l10n:weather.rain",
+          "fields": [
+            "rain"
+          ],
+          "source": "forecast",
+          "columns": {
+            "rain": {
+              "label": "@l10n:weather.rain"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "stat",
+          "title": "@l10n:weather.updated",
+          "fields": [
+            "fetchedAt"
+          ],
+          "source": "forecast",
+          "columns": {
+            "fetchedAt": {
+              "label": "@l10n:weather.updated",
+              "format": "dateTime",
+              "timeZone": "local"
+            }
+          }
+        },
+        {
+          "type": "stat",
+          "title": "@l10n:weather.cache",
+          "fields": [
+            "cacheState"
+          ],
+          "source": "forecast",
+          "columns": {
+            "cacheState": {
+              "label": "@l10n:weather.cache"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "@l10n:weather.legend"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:weather.credit"
+    }
+  ],
+  "emptyState": "@l10n:weather.empty",
+  "errorState": "@l10n:weather.error",
+  "accessibility": "@l10n:widget.current.name"
+}

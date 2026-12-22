@@ -1,0 +1,196 @@
+{
+  "configuration": {
+    "type": "object",
+    "properties": {
+      "latitude": {
+        "type": "number",
+        "minimum": -90,
+        "maximum": 90,
+        "title": "@l10n:weather.lat"
+      },
+      "longitude": {
+        "type": "number",
+        "minimum": -180,
+        "maximum": 180,
+        "title": "@l10n:weather.lon"
+      },
+      "temperature_unit": {
+        "type": "string",
+        "enum": [
+          "celsius",
+          "fahrenheit"
+        ],
+        "default": "celsius",
+        "title": "@l10n:weather.unit"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "latitude",
+      "longitude",
+      "temperature_unit"
+    ]
+  },
+  "operations": [
+    {
+      "id": "forecast",
+      "name": "Get current weather and forecast",
+      "keywords": [
+        "weather",
+        "forecast",
+        "天气",
+        "气温",
+        "预报"
+      ],
+      "availability": [
+        "view",
+        "widget",
+        "agent",
+        "automation"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "temp": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "wind": {
+            "type": "number"
+          },
+          "rain": {
+            "type": "number"
+          },
+          "time": {
+            "type": "string"
+          },
+          "status": {
+            "type": "number"
+          },
+          "fetchedAt": {
+            "type": "string"
+          },
+          "cacheState": {
+            "type": "string"
+          },
+          "day0": {
+            "type": "string"
+          },
+          "low0": {
+            "type": "number"
+          },
+          "high0": {
+            "type": "number"
+          },
+          "day1": {
+            "type": "string"
+          },
+          "low1": {
+            "type": "number"
+          },
+          "high1": {
+            "type": "number"
+          },
+          "day2": {
+            "type": "string"
+          },
+          "low2": {
+            "type": "number"
+          },
+          "high2": {
+            "type": "number"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "temp",
+          "unit",
+          "wind",
+          "rain",
+          "time",
+          "status",
+          "fetchedAt",
+          "cacheState",
+          "day0",
+          "low0",
+          "high0",
+          "day1",
+          "low1",
+          "high1",
+          "day2",
+          "low2",
+          "high2"
+        ]
+      },
+      "execution": {
+        "adapter": "http",
+        "method": "GET",
+        "url": "https://api.open-meteo.com/v1/forecast",
+        "bind": [
+          "latitude",
+          "longitude",
+          "temperature_unit"
+        ],
+        "fixed": {
+          "current": "temperature_2m,precipitation,wind_speed_10m",
+          "daily": "temperature_2m_max,temperature_2m_min",
+          "timezone": "auto",
+          "forecast_days": "3"
+        },
+        "query": [
+          "latitude",
+          "longitude",
+          "temperature_unit",
+          "current",
+          "daily",
+          "timezone",
+          "forecast_days"
+        ],
+        "map": {
+          "temp": "current.temperature_2m",
+          "unit": "current_units.temperature_2m",
+          "wind": "current.wind_speed_10m",
+          "rain": "current.precipitation",
+          "time": "current.time",
+          "day0": "daily.time.0",
+          "low0": "daily.temperature_2m_min.0",
+          "high0": "daily.temperature_2m_max.0",
+          "day1": "daily.time.1",
+          "low1": "daily.temperature_2m_min.1",
+          "high1": "daily.temperature_2m_max.1",
+          "day2": "daily.time.2",
+          "low2": "daily.temperature_2m_min.2",
+          "high2": "daily.temperature_2m_max.2"
+        },
+        "errors": {
+          "400": "failed",
+          "429": "limit",
+          "503": "unavailable"
+        },
+        "retries": 1,
+        "refresh": true
+      }
+    }
+  ],
+  "automations": [
+    {
+      "id": "daily",
+      "name": "Daily weather",
+      "trigger": "schedule",
+      "operation": "forecast",
+      "schedule": "08:00",
+      "input": {}
+    }
+  ]
+}

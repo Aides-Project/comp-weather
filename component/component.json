@@ -1,12 +1,45 @@
 {
   "schemaVersion": 1,
-  "id": "writing",
-  "name": "Writing",
-  "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
-  "description": "Polish a paragraph while preserving its meaning.",
+  "id": "weather",
+  "name": "Weather",
   "license": "MIT",
+  "version": "1.0.0",
+  "minAidesVersion": "0.8.0",
+  "description": "Current weather and a three-day forecast at a chosen point.",
+  "connectors": [
+    {
+      "id": "forecast",
+      "name": "Forecast location",
+      "entry": "connector/forecast.json"
+    }
+  ],
+  "views": [
+    {
+      "id": "weather",
+      "name": "Forecast",
+      "entry": "views/weather.json",
+      "requires": [
+        "connector:forecast"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "current",
+      "name": "Current weather",
+      "entry": "widgets/current.json",
+      "requires": [
+        "connector:forecast"
+      ]
+    }
+  ],
   "skills": [
-    { "id": "example", "name": "Edit prose", "entry": "skills/example/SKILL.md" }
+    {
+      "id": "forecast",
+      "entry": "skills/forecast/SKILL.md",
+      "requires": [
+        "connector:forecast"
+      ]
+    }
   ]
 }

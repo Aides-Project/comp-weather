@@ -1,0 +1,272 @@
+[
+  {
+    "connector": "forecast",
+    "operation": "forecast",
+    "caller": "view",
+    "input": {},
+    "output": {
+      "temp": 18.2,
+      "unit": "°C",
+      "wind": 12.5,
+      "rain": 0,
+      "time": "2026-06-05T12:15",
+      "status": 200,
+      "fetchedAt": "2026-06-05T02:16:00Z",
+      "cacheState": "cached",
+      "day0": "2026-06-05",
+      "low0": 9,
+      "high0": 22,
+      "day1": "2026-06-06",
+      "low1": 10,
+      "high1": 23,
+      "day2": "2026-06-07",
+      "low2": 11,
+      "high2": 24
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "forecast",
+    "operation": "forecast",
+    "caller": "view",
+    "input": {
+      "latitude": 12
+    },
+    "output": {
+      "temp": 18.2,
+      "unit": "°C",
+      "wind": 12.5,
+      "rain": 0,
+      "time": "2026-06-05T12:15",
+      "status": 200,
+      "fetchedAt": "2026-06-05T02:16:00Z",
+      "cacheState": "cached",
+      "day0": "2026-06-05",
+      "low0": 9,
+      "high0": 22,
+      "day1": "2026-06-06",
+      "low1": 10,
+      "high1": 23,
+      "day2": "2026-06-07",
+      "low2": 11,
+      "high2": 24
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "forecast",
+    "operation": "forecast",
+    "caller": "widget",
+    "input": {},
+    "output": {
+      "temp": 18.2,
+      "unit": "°C",
+      "wind": 12.5,
+      "rain": 0,
+      "time": "2026-06-05T12:15",
+      "status": 200,
+      "fetchedAt": "2026-06-05T02:16:00Z",
+      "cacheState": "cached",
+      "day0": "2026-06-05",
+      "low0": 9,
+      "high0": 22,
+      "day1": "2026-06-06",
+      "low1": 10,
+      "high1": 23,
+      "day2": "2026-06-07",
+      "low2": 11,
+      "high2": 24
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "forecast",
+    "operation": "forecast",
+    "caller": "widget",
+    "input": {
+      "latitude": 12
+    },
+    "output": {
+      "temp": 18.2,
+      "unit": "°C",
+      "wind": 12.5,
+      "rain": 0,
+      "time": "2026-06-05T12:15",
+      "status": 200,
+      "fetchedAt": "2026-06-05T02:16:00Z",
+      "cacheState": "cached",
+      "day0": "2026-06-05",
+      "low0": 9,
+      "high0": 22,
+      "day1": "2026-06-06",
+      "low1": 10,
+      "high1": 23,
+      "day2": "2026-06-07",
+      "low2": 11,
+      "high2": 24
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "forecast",
+    "operation": "forecast",
+    "caller": "agent",
+    "input": {},
+    "output": {
+      "temp": 18.2,
+      "unit": "°C",
+      "wind": 12.5,
+      "rain": 0,
+      "time": "2026-06-05T12:15",
+      "status": 200,
+      "fetchedAt": "2026-06-05T02:16:00Z",
+      "cacheState": "cached",
+      "day0": "2026-06-05",
+      "low0": 9,
+      "high0": 22,
+      "day1": "2026-06-06",
+      "low1": 10,
+      "high1": 23,
+      "day2": "2026-06-07",
+      "low2": 11,
+      "high2": 24
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "forecast",
+    "operation": "forecast",
+    "caller": "agent",
+    "input": {
+      "latitude": 12
+    },
+    "output": {
+      "temp": 18.2,
+      "unit": "°C",
+      "wind": 12.5,
+      "rain": 0,
+      "time": "2026-06-05T12:15",
+      "status": 200,
+      "fetchedAt": "2026-06-05T02:16:00Z",
+      "cacheState": "cached",
+      "day0": "2026-06-05",
+      "low0": 9,
+      "high0": 22,
+      "day1": "2026-06-06",
+      "low1": 10,
+      "high1": 23,
+      "day2": "2026-06-07",
+      "low2": 11,
+      "high2": 24
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "forecast",
+    "operation": "forecast",
+    "caller": "automation",
+    "input": {},
+    "output": {
+      "temp": 18.2,
+      "unit": "°C",
+      "wind": 12.5,
+      "rain": 0,
+      "time": "2026-06-05T12:15",
+      "status": 200,
+      "fetchedAt": "2026-06-05T02:16:00Z",
+      "cacheState": "cached",
+      "day0": "2026-06-05",
+      "low0": 9,
+      "high0": 22,
+      "day1": "2026-06-06",
+      "low1": 10,
+      "high1": 23,
+      "day2": "2026-06-07",
+      "low2": 11,
+      "high2": 24
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "forecast",
+    "operation": "forecast",
+    "caller": "automation",
+    "input": {
+      "latitude": 12
+    },
+    "output": {
+      "temp": 18.2,
+      "unit": "°C",
+      "wind": 12.5,
+      "rain": 0,
+      "time": "2026-06-05T12:15",
+      "status": 200,
+      "fetchedAt": "2026-06-05T02:16:00Z",
+      "cacheState": "cached",
+      "day0": "2026-06-05",
+      "low0": 9,
+      "high0": 22,
+      "day1": "2026-06-06",
+      "low1": 10,
+      "high1": 23,
+      "day2": "2026-06-07",
+      "low2": 11,
+      "high2": 24
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "forecast",
+    "operation": "forecast",
+    "caller": "script",
+    "input": {},
+    "output": {
+      "temp": 18.2,
+      "unit": "°C",
+      "wind": 12.5,
+      "rain": 0,
+      "time": "2026-06-05T12:15",
+      "status": 200,
+      "fetchedAt": "2026-06-05T02:16:00Z",
+      "cacheState": "cached",
+      "day0": "2026-06-05",
+      "low0": 9,
+      "high0": 22,
+      "day1": "2026-06-06",
+      "low1": 10,
+      "high1": 23,
+      "day2": "2026-06-07",
+      "low2": 11,
+      "high2": 24
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "forecast",
+    "operation": "forecast",
+    "caller": "script",
+    "input": {
+      "latitude": 12
+    },
+    "output": {
+      "temp": 18.2,
+      "unit": "°C",
+      "wind": 12.5,
+      "rain": 0,
+      "time": "2026-06-05T12:15",
+      "status": 200,
+      "fetchedAt": "2026-06-05T02:16:00Z",
+      "cacheState": "cached",
+      "day0": "2026-06-05",
+      "low0": 9,
+      "high0": 22,
+      "day1": "2026-06-06",
+      "low1": 10,
+      "high1": 23,
+      "day2": "2026-06-07",
+      "low2": 11,
+      "high2": 24
+    },
+    "expect": "deny"
+  }
+]
