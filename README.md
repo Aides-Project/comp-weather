@@ -93,7 +93,7 @@ node --test test/*.test.mjs
 node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
 ~~~
 
-Use a disposable debug AidesServer and the [isolated developer flow](https://github.com/Aides-Project/components/blob/e1337eb75ffa3eab055106543100abb69d5bdae2/docs/development.md#reproduce-an-isolated-installation)
+Use a disposable debug AidesServer and the [isolated developer flow](https://github.com/Aides-Project/components/blob/1148f26b28a698cbe842ac3bab62f0c66e4125aa/docs/development.md#reproduce-an-isolated-installation)
 to test installation, upgrade and removal. Fixtures use synthetic data.
 Their URLs are placeholders. Offline previews exercise binding guidance
 only for Apple Weather. A trusted native result is required to view data.
