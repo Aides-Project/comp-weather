@@ -1,0 +1,340 @@
+{
+  "resources": [
+    {
+      "id": "apple",
+      "type": "resource"
+    }
+  ],
+  "operations": [
+    {
+      "id": "forecast",
+      "name": "Read Apple Weather for the selected location",
+      "availability": [
+        "view",
+        "widget"
+      ],
+      "resources": [
+        "apple"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string",
+            "enum": [
+              "apple.weather"
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "°C",
+              "°F"
+            ]
+          },
+          "timeZone": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "cacheState": {
+            "type": "string",
+            "enum": [
+              "fresh",
+              "cached"
+            ]
+          },
+          "time": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "temp": {
+            "type": "number"
+          },
+          "feels": {
+            "type": "number"
+          },
+          "humidity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "uv": {
+            "type": "number",
+            "minimum": 0
+          },
+          "wind": {
+            "type": "number",
+            "minimum": 0
+          },
+          "direction": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 360
+          },
+          "condition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "visibility": {
+            "type": "number",
+            "minimum": 0
+          },
+          "rainRate": {
+            "type": "number",
+            "minimum": 0
+          },
+          "hourly": {
+            "type": "array",
+            "maxItems": 24,
+            "items": {
+              "type": "object",
+              "properties": {
+                "time": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "temp": {
+                  "type": "number"
+                },
+                "feels": {
+                  "type": "number"
+                },
+                "humidity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "uv": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "wind": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "direction": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 360
+                },
+                "condition": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "visibility": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "chance": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "time",
+                "temp",
+                "feels",
+                "humidity",
+                "uv",
+                "wind",
+                "direction",
+                "condition",
+                "visibility",
+                "chance"
+              ]
+            }
+          },
+          "daily": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "object",
+              "properties": {
+                "day": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "low": {
+                  "type": "number"
+                },
+                "high": {
+                  "type": "number"
+                },
+                "chance": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "uv": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "wind": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "direction": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 360
+                },
+                "condition": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "sunrise": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "sunset": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "day",
+                "low",
+                "high",
+                "chance",
+                "uv",
+                "wind",
+                "direction",
+                "condition"
+              ]
+            }
+          },
+          "attribution": {
+            "type": "object",
+            "properties": {
+              "serviceName": {
+                "type": "string",
+                "minLength": 1
+              },
+              "legalPageURL": {
+                "type": "string",
+                "minLength": 1
+              },
+              "combinedMarkDarkURL": {
+                "type": "string",
+                "minLength": 1
+              },
+              "combinedMarkLightURL": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "serviceName",
+              "legalPageURL",
+              "combinedMarkDarkURL",
+              "combinedMarkLightURL"
+            ]
+          },
+          "alertAvailability": {
+            "type": "string",
+            "enum": [
+              "available",
+              "temporarilyUnavailable",
+              "unsupported",
+              "unknown"
+            ]
+          },
+          "alerts": {
+            "type": "array",
+            "maxItems": 64,
+            "items": {
+              "type": "object",
+              "properties": {
+                "summary": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "detailsURL": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "severity": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "region": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "summary",
+                "source",
+                "detailsURL",
+                "severity"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "provider",
+          "unit",
+          "timeZone",
+          "fetchedAt",
+          "expiresAt",
+          "updatedAt",
+          "cacheState",
+          "time",
+          "temp",
+          "feels",
+          "humidity",
+          "uv",
+          "wind",
+          "direction",
+          "condition",
+          "visibility",
+          "rainRate",
+          "hourly",
+          "daily",
+          "attribution",
+          "alertAvailability",
+          "alerts"
+        ]
+      },
+      "execution": {
+        "adapter": "host",
+        "capability": "apple",
+        "version": 1,
+        "profile": {
+          "id": "apple.weather"
+        },
+        "action": "read"
+      }
+    }
+  ]
+}

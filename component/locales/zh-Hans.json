@@ -1,7 +1,7 @@
 {
   "component.name": "天气",
-  "component.description": "查看指定地点的当前天气和三日预报。",
-  "connector.forecast.name": "预报地点",
+  "component.description": "为每个地点选择 Open-Meteo 或受支持 Mac 上的 Apple 天气。",
+  "connector.forecast.name": "Open-Meteo 地点",
   "view.weather.name": "天气预报",
   "widget.current.name": "当前天气",
   "skill.forecast.name": "查询天气",
@@ -20,5 +20,7 @@
   "weather.time": "当地观测时间",
   "weather.day": "日期",
   "weather.low": "最低",
-  "weather.high": "最高"
+  "weather.high": "最高",
+  "connector.apple.name": "Apple 天气地点",
+  "connector.apple.description": "请选择可用 WeatherKit 的 Mac，在该设备上输入经纬度、时区和温度单位。"
 }

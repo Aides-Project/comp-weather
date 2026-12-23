@@ -1,7 +1,7 @@
 {
   "component.name": "Weather",
-  "component.description": "Current weather and a three-day forecast at a chosen point.",
-  "connector.forecast.name": "Forecast location",
+  "component.description": "Choose Open-Meteo or, on eligible Macs, Apple Weather for each location.",
+  "connector.forecast.name": "Open-Meteo location",
   "view.weather.name": "Forecast",
   "widget.current.name": "Current weather",
   "skill.forecast.name": "Check weather",
@@ -20,5 +20,7 @@
   "weather.time": "Local observation",
   "weather.day": "Date",
   "weather.low": "Low",
-  "weather.high": "High"
+  "weather.high": "High",
+  "connector.apple.name": "Apple Weather location",
+  "connector.apple.description": "Choose a Mac with WeatherKit access. Enter coordinates, time zone and temperature unit on that Mac."
 }

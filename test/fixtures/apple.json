@@ -1,0 +1,77 @@
+{
+  "forecast": {
+    "provider": "apple.weather",
+    "unit": "°C",
+    "timeZone": "America/Los_Angeles",
+    "fetchedAt": "2026-11-01T01:58:00-07:00",
+    "expiresAt": "2026-11-01T01:03:00-08:00",
+    "updatedAt": "2026-11-01T01:54:00-07:00",
+    "cacheState": "fresh",
+    "time": "2026-11-01T01:50:00-07:00",
+    "temp": 12.5,
+    "feels": 11,
+    "humidity": 78,
+    "uv": 0,
+    "wind": 22,
+    "direction": 121,
+    "visibility": 9.3,
+    "rainRate": 1.2,
+    "condition": "rain",
+    "hourly": [
+      {
+        "time": "2026-11-01T01:00:00-07:00",
+        "temp": 12.1,
+        "feels": 11,
+        "humidity": 80,
+        "uv": 0,
+        "wind": 20,
+        "direction": 120,
+        "visibility": 10,
+        "chance": 70,
+        "condition": "rain"
+      },
+      {
+        "time": "2026-11-01T01:00:00-08:00",
+        "temp": 13.4,
+        "feels": 12.9,
+        "humidity": 76,
+        "uv": 0,
+        "wind": 16,
+        "direction": 130,
+        "visibility": 12,
+        "chance": 30,
+        "condition": "cloudy"
+      }
+    ],
+    "daily": [
+      {
+        "day": "2026-11-01",
+        "low": 11.6,
+        "high": 18,
+        "chance": 80,
+        "uv": 3,
+        "wind": 20,
+        "direction": 124,
+        "condition": "rain",
+        "sunrise": "2026-11-01T06:35:00-08:00",
+        "sunset": "2026-11-01T17:09:00-08:00"
+      }
+    ],
+    "attribution": {
+      "serviceName": "Apple Weather",
+      "legalPageURL": "https://weatherkit.apple.com/legal-attribution.html",
+      "combinedMarkDarkURL": "https://weatherkit.apple.com/example/dark.svg",
+      "combinedMarkLightURL": "https://weatherkit.apple.com/example/light.svg"
+    },
+    "alertAvailability": "available",
+    "alerts": [
+      {
+        "summary": "Synthetic alert — test only.\n样本预警，仅供测试。",
+        "source": "Example Meteorological Agency",
+        "detailsURL": "https://weatherkit.apple.com/example/alerts/test",
+        "severity": "severe",
+        "region": "Example District"
+      }
+    ]
+  }
+}
