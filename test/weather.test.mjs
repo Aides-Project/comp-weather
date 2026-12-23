@@ -19,7 +19,7 @@ test('three days and the current observation use only published forecast fields'
 test('both surfaces show source, attribution, stale status and update time',()=>{
   for(const page of [view,widget]){
     const content=JSON.stringify(page)
-    for(const k of ['fetchedAt','cacheState','weather.credit','weather.legend']) assert.ok(content.includes(k))
+    for(const k of ['fetchedAt','cacheState','weather.credit','weather.legend','weather.noAlerts']) assert.ok(content.includes(k))
     for(const [,key] of content.matchAll(/"@l10n:([^"]+)"/g)) assert.ok(en[key]&&zh[key])
   }
 })

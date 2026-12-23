@@ -94,6 +94,10 @@
     {
       "type": "text",
       "text": "@l10n:weather.credit"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:weather.noAlerts"
     }
   ],
   "emptyState": "@l10n:weather.empty",

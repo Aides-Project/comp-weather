@@ -1,0 +1,25 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.appleforecast.name",
+  "dataSources": [
+    {
+      "id": "forecast",
+      "operation": "forecast",
+      "input": {}
+    }
+  ],
+  "actions": [],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:apple.location"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:apple.access"
+    }
+  ],
+  "emptyState": "@l10n:apple.empty",
+  "errorState": "@l10n:apple.error",
+  "accessibility": "@l10n:view.appleforecast.name"
+}

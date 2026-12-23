@@ -21,20 +21,36 @@
   "views": [
     {
       "id": "weather",
-      "name": "Forecast",
+      "name": "Open-Meteo forecast",
       "entry": "views/weather.json",
       "requires": [
         "connector:forecast"
+      ]
+    },
+    {
+      "id": "appleforecast",
+      "name": "Apple Weather forecast",
+      "entry": "views/appleforecast.json",
+      "requires": [
+        "connector:apple"
       ]
     }
   ],
   "widgets": [
     {
       "id": "current",
-      "name": "Current weather",
+      "name": "Open-Meteo now",
       "entry": "widgets/current.json",
       "requires": [
         "connector:forecast"
+      ]
+    },
+    {
+      "id": "applecurrent",
+      "name": "Apple Weather now",
+      "entry": "widgets/applecurrent.json",
+      "requires": [
+        "connector:apple"
       ]
     }
   ],
