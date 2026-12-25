@@ -12,7 +12,8 @@
         "type": "number",
         "minimum": -180,
         "maximum": 180,
-        "title": "@l10n:weather.lon"
+        "title": "@l10n:weather.lon",
+        "description": "@l10n:weather.coordinates"
       },
       "temperature_unit": {
         "type": "string",
@@ -21,7 +22,8 @@
           "fahrenheit"
         ],
         "default": "celsius",
-        "title": "@l10n:weather.unit"
+        "title": "@l10n:weather.unit",
+        "description": "@l10n:weather.usage"
       }
     },
     "additionalProperties": false,
