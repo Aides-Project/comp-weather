@@ -1,38 +1,54 @@
 # Weather for Aides
 
-Weather 1.1.0 requires Aides 0.8.1 with Apple host capability v1 and native
-presentation 4. Earlier clients should keep Weather 1.0.0. Install from the
-signed official catalog when available, add Weather to an Area, then create
-a named connection for each location and source. Select that connection
-for the matching View and Widget. Changing provider requires a separate
-choice. A failed forecast never switches providers.
+[简体中文](README.zh-Hans.md)
 
-Manual entry needs no system location permission. Weather reads no
-favorites from the Weather app. Forecasts can be inaccurate. Do not use
-this component for emergency or safety decisions.
+## Overview
 
-## Open-Meteo
+Weather helps you plan a trip or check conditions at a familiar place.
+The signed Weather 1.0.0 release uses Open-Meteo for noncommercial
+forecasts. Forecasts can be inaccurate. Do not rely on them for
+emergencies or safety decisions.
 
-Enter latitude and longitude in decimal degrees (negative for south and
-west), then select Celsius or Fahrenheit. With each request, the workspace
-host sends the coordinates and unit to [Open-Meteo](https://open-meteo.com/en/docs).
-No token is required. The Widget shows current temperature and precipitation.
-The View adds wind and three days of highs and lows. Current conditions are
-[model estimates](https://open-meteo.com/en/docs). Forecast times follow
-the location. The last check uses your device’s time zone. This forecast
-does not include alerts.
+## Features
 
-Ask Chat for Open-Meteo by the name of a configured location. If you ask
-for Apple Weather, open its View or Widget instead. To refresh Open-Meteo
-daily, authorize the rule separately in Area settings, review its time
-zone and run limit, then run it once. A failed refresh marks the previous
-result stale while authorized.
-Disabling the rule clears its cache.
+- Check temperature and precipitation in the Widget. Open the View for
+  wind speed and three days of highs and lows.
+- Ask Chat about a named Open-Meteo location. Current conditions are
+  [model estimates](https://open-meteo.com/en/docs). This forecast has no
+  alerts. Forecast times follow the location and the last check uses your
+  device’s time zone.
+- Refresh Open-Meteo daily on the workspace host. A failed refresh marks
+  the previous result stale while the rule remains authorized. Disabling
+  the rule clears its cache.
+
+## Getting started
+
+1. Install Weather from Aides’ signed official catalog and add it to an Area.
+2. Create a **Forecast location** connection for each place. Give it a
+   recognizable name. Enter latitude and longitude in decimal degrees
+   (negative for south and west), then choose Celsius or Fahrenheit.
+3. Select that connection for **Forecast** or **Current weather** in the Area.
+4. For daily updates, authorize **Daily weather** separately in Area settings.
+   Review its time zone and run limit, then run it once to fill the cache.
+
+## Examples
+
+Create a connection called **Shanghai** with latitude 31.23, longitude
+121.47 and Celsius. Ask Chat “What are the Open-Meteo highs and lows
+for Shanghai over the next three days?” Check the last refresh time
+before using a cached result.
+
+## Requirements
+
+Weather 1.0.0 requires Aides 0.8.0 or later. It uses native presentation 4.
+New forecasts require network access. Open-Meteo needs no account or token.
+
+### Open-Meteo
 
 Data adapted from [Open-Meteo](https://open-meteo.com/) under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 The [free service terms](https://open-meteo.com/en/terms) restrict use to
-non-commercial purposes below 600 calls per minute, 5,000 per hour and
+noncommercial purposes below 600 calls per minute, 5,000 per hour and
 10,000 per day, subject to a monthly limit of 300,000. Limits can be shared
 by app and IP. The data licence and access to the free API are separate.
 For commercial use or higher volumes, review [the provider’s plans](https://open-meteo.com/en/pricing)
@@ -44,34 +60,53 @@ conditional requests and retries count. A service limit may apply sooner.
 Wait after a rate limit. Do not retry repeatedly or change sources to
 bypass a limit.
 
-## Apple Weather
+## Permissions
 
-Choose **Apple Weather location** and an eligible Mac. Enter coordinates,
-the location's IANA time zone (for example, Asia/Shanghai) and °C or °F
-on that Mac. The signed build must qualify on both the selected Mac
-and the Mac displaying the forecast. A listed Mac is a candidate. Apple
-checks access when the selected Mac requests weather for the location.
-The native panel receives the forecast without coordinates. Select the
-source again to change location.
+Manual entry needs no system location permission. Weather reads no
+favorites from the Weather app and writes no user records.
 
-Open the Apple Weather View for current conditions, up to 24 hourly and
-10 daily forecasts, and available alerts. The Widget provides a quick
-look. Temperature and feels-like readings share the chosen unit. Wind is
-in km/h, visibility in km and precipitation intensity in mm/h. Hourly
-and daily precipitation chances and humidity are percentages. Forecast
-times and updates use the selected location's time zone. Sunrise or sunset
-can be absent. Unavailable alerts and no reported alerts are distinct.
+Authorize a read for the selected location. The workspace host sends the
+coordinates, temperature unit and fixed forecast parameters to
+[Open-Meteo](https://open-meteo.com/en/docs). Daily refresh requires
+separate approval.
 
-The native display requires the [official mark and legal link](https://developer.apple.com/weatherkit/).
-It retains each issuing agency, original alert text and Apple details link.
-A missing mark or an expired report prevents display. This source is
-restricted to the View and Widget, with no background rule, Chat operation,
-script, dataset or package polling. Only the host can briefly reuse a
-valid result for up to five minutes, or less if the source expires sooner.
-See [WeatherKit terms, Attachment 8](https://developer.apple.com/support/terms/apple-developer-program-license-agreement/).
+## Development
 
-Availability depends on the execution Mac, region, network, service quota
-and app signature. The [App ID settings](https://developer.apple.com/help/account/services/weatherkit/)
+### Weather 1.1.0 (unreleased)
+
+In the 1.1.0 development build, **Forecast location** is called
+**Open-Meteo location**. Review existing bindings when upgrading.
+For **Apple Weather location**, choose an eligible Mac and enter the
+coordinates, IANA time zone (such as Asia/Shanghai) and temperature unit
+on that Mac. Select the source again to change location. Each source
+needs a separate connection. A failed forecast never switches providers.
+
+The separate Apple Weather View and Widget use a native panel. The View
+shows current conditions, up to 24 hourly and 10 daily forecasts, and
+available regional alerts. Forecasts and updates use the location’s time
+zone. Temperature and feels-like readings share the chosen unit. Wind is
+in km/h, visibility in km and precipitation intensity in mm/h. Humidity
+and precipitation chances are percentages. Sunrise or sunset can be absent.
+
+Unavailable alerts and no reported alerts are distinct. The panel keeps
+the issuing agency, original text and Apple details link for each alert.
+It hides expired reports and forecasts missing the
+[official mark or legal link](https://developer.apple.com/weatherkit/).
+
+For Apple Weather in development, the selected Mac sends the coordinates
+to Apple. The native panel receives the forecast without coordinates.
+Only the host can reuse a valid result for up to five minutes or until
+the source expires, whichever comes first. Apple forecasts stay out of
+Chat, automations, scripts, datasets and package polling. See
+[WeatherKit terms, Attachment 8](https://developer.apple.com/support/terms/apple-developer-program-license-agreement/).
+
+Weather 1.1.0 requires Aides 0.8.1 with Apple host capability v1. Keep
+Weather 1.0.0 on earlier compatible hosts. Apple Weather requires eligible
+signed builds on both the selected Mac and the Mac displaying the forecast.
+Apple checks access when the selected Mac requests weather. Availability
+also depends on region, network and quota.
+
+The [App ID settings](https://developer.apple.com/help/account/services/weatherkit/)
 must enable both service and capability. Check the [macOS distribution matrix](https://developer.apple.com/help/account/reference/supported-capabilities-macos/)
 and provisioning profile. An ad hoc signature or Developer ID alone does
 not qualify. If the source is unavailable, check the selected Mac and
@@ -81,36 +116,11 @@ connection or choose Open-Meteo separately.
 API calls per month for the entire Apple Developer Program membership.
 Hosts with local weather limits allow one forecast attempt per location
 grant per minute and up to 8 per minute and 300 per hour across one
-desktop process. A forecast can also require an attribution request.
-Local limits cannot measure the shared balance. This component does
-not change subscriptions.
+desktop process. Attribution can require a separate request. Local
+limits cannot measure the shared balance. This component never changes
+subscriptions.
 
-## 天气
-
-1.1.0 需要 Aides 0.8.1 和 Apple 宿主能力 v1。旧客户端保留天气 1.0.0。
-在领域中按地点和来源分别建立连接，并为页面和小组件选择相应连接。更新后请复核原有绑定。
-手动输入地点无需系统定位，也不会读取天气 App 收藏。预报可能有误，请勿用于应急决策。
-
-- **Open-Meteo** 由工作区主机将手填经纬度和温度单位发送至 Open-Meteo。提供当前天气和三日预报，
-  不提供预警。当前天气为模型估算值，预报按地点时区显示，检查时间按设备时区显示。
-  在聊天中指定 Open-Meteo 地点即可查询。每日刷新需另行授权，刷新失败会标明旧数据，关闭规则会清空对应缓存。
-  数据整理自 [Open-Meteo](https://open-meteo.com/)，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
-  [免费接口](https://open-meteo.com/en/terms)仅限非商业用途，每分钟、每小时、每日请求数须分别低于 600、5,000、10,000 次，
-  月限额 300,000 次，应用和 IP 地址共享限额。商用或增量需求请先核查[专用服务方案](https://open-meteo.com/en/pricing)。
-  此连接只支持免费接口。启用本地限流的工作区主机每个服务进程每分钟最多请求 60 次，每小时最多 360 次，
-  含定时刷新、条件请求和重试。触发限流后请等待。
-- **Apple 天气** 需选择具备 WeatherKit 资格的 Mac，并在该设备输入经纬度、地点时区和温度单位。
-  执行端和显示端均需符合签名要求。所选 Mac 向 Apple 请求预报时才会核实实际访问资格。
-  仅供原生页面和小组件显示，不接入聊天或自动化。
-  预报、更新时间按地点时区显示。逐小时与逐日预报、日出日落和预警受地区与服务可用性影响。
-  “—” 表示来源未提供该值，预警不可用不代表没有预警。缺少官方标识或结果过期时停止展示。
-  预警保留原文、发布机构和详情链接。预报最多复用五分钟，来源提前过期时以较早时间为准。
-  [WeatherKit](https://developer.apple.com/weatherkit/) 按 Apple 开发者会员共享每月最多 50 万次的内含额度。
-  启用本地限流的桌面端对同一地点授权每分钟最多尝试一次，每个进程合计每分钟最多 8 次、每小时最多 300 次。
-  获取归因信息可能产生单独请求。本地限额无法反映共享余额，组件不会更改订阅。
-  无法使用时请检查所选 Mac、签名资格和网络，或自行另选 Open-Meteo。两个来源不会自动互换。
-
-## Reproduce the development checks
+### Reproduce the development checks
 
 Use Node 24.12 or newer and the matching Apple v1 component tools. During
 integration, set AIDES_COMPONENT_CLI to the absolute path of the candidate
@@ -130,3 +140,15 @@ Use a disposable debug AidesServer and the [isolated developer flow](https://git
 to test installation, upgrade and removal. Fixtures use synthetic data.
 Their URLs are placeholders. Offline previews exercise binding guidance
 only for Apple Weather. A trusted native result is required to view data.
+
+## Contributing
+
+Follow the [contribution guide](CONTRIBUTING.md) and [development checklist](AGENTS.md).
+Update the [changelog](CHANGELOG.md) for user-visible changes. Official
+GitHub Releases are for reading and subscribing to changes. Install
+official components only through the signed Aides catalog.
+
+## License
+
+[MIT](LICENSE). Retain the copyright and permission notice in copies.
+Open-Meteo data and Apple Weather content have their own terms above.
