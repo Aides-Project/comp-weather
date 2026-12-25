@@ -1,8 +1,5 @@
 import assert from 'node:assert/strict'
-import {spawnSync} from 'node:child_process'
-import {mkdtempSync, rmSync, writeFileSync} from 'node:fs'
-import {tmpdir} from 'node:os'
-import {join} from 'node:path'
+import {validateCases} from './validate-cases.mjs'
 import {test} from 'node:test'
 import manifest from '../component/component.json' with {type:'json'}
 import connector from '../component/connector/apple.json' with {type:'json'}
@@ -65,15 +62,5 @@ test('the public validator checks attribution, unabridged alert fields and proje
     check('accept',r=>r[field]=Array(count).fill(r[field][0]))
     check('deny',r=>r[field]=Array(count+1).fill(r[field][0]))
   }
-  const dir=mkdtempSync(join(tmpdir(),'weather-schema-'))
-  try {
-    const path=join(dir,'contracts.json')
-    writeFileSync(path,JSON.stringify(cases))
-    const cli=process.env.AIDES_COMPONENT_CLI || '.aides-tools/cli/index.mts'
-    const result=spawnSync(process.execPath,[cli,'test','component',path,'--json'],{encoding:'utf8'})
-    assert.equal(result.status,0,result.stderr)
-    assert.equal(JSON.parse(result.stdout).cases,cases.length)
-  } finally {
-    rmSync(dir,{recursive:true,force:true})
-  }
+  validateCases(cases)
 })
