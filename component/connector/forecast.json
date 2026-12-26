@@ -86,6 +86,11 @@
             "minLength": 16,
             "maxLength": 19
           },
+          "timeZone": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
           "status": {
             "type": "integer",
             "enum": [
@@ -142,6 +147,7 @@
           "wind",
           "rain",
           "time",
+          "timeZone",
           "status",
           "fetchedAt",
           "cacheState",
@@ -186,6 +192,7 @@
           "wind": "current.wind_speed_10m",
           "rain": "current.precipitation",
           "time": "current.time",
+          "timeZone": "timezone",
           "day0": "daily.time.0",
           "low0": "daily.temperature_2m_min.0",
           "high0": "daily.temperature_2m_max.0",

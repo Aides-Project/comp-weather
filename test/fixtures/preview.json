@@ -5,6 +5,7 @@
     "wind": 12.5,
     "rain": 0,
     "time": "2026-06-05T12:15",
+    "timeZone": "Australia/Brisbane",
     "status": 200,
     "fetchedAt": "2026-06-05T02:16:00Z",
     "cacheState": "cached",

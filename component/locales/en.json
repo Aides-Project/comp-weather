@@ -9,7 +9,7 @@
   "weather.lon": "Longitude (−180 to 180)",
   "weather.unit": "Temperature unit",
   "weather.credit": "Adapted from Open-Meteo · https://open-meteo.com/\nCC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
-  "weather.empty": "Choose an Open-Meteo location in Area settings. The free service is for noncommercial use only.",
+  "weather.empty": "No forecast available. Check your Open-Meteo location in Area settings. The free service is for noncommercial use only.",
   "weather.error": "Open-Meteo is unavailable. Check the network and location. If rate limited, wait before retrying.",
   "weather.temp": "Temperature",
   "weather.rain": "Precipitation (mm)",
@@ -96,5 +96,15 @@
   "connector.forecast.description": "The workspace host sends your coordinates and temperature unit to Open-Meteo. This free endpoint is for noncommercial use only.",
   "skill.forecast.description": "Check a selected Open-Meteo location. Apple Weather is only available in its View and Widget.",
   "weather.coordinates": "Enter decimal degrees. Use negative values for south and west. Location Services are not required.",
-  "weather.usage": "Use celsius for °C or fahrenheit for °F. Open-Meteo applies shared limits by app and IP. Daily refresh needs separate approval."
+  "weather.usage": "Use celsius for °C or fahrenheit for °F. Open-Meteo applies shared limits by app and IP. Daily refresh needs separate approval.",
+  "weather.timeZone": "Location time zone",
+  "ui.cacheState.live": "Live",
+  "ui.cacheState.cached": "Cached",
+  "ui.cacheState.stale": "Stale (refresh failed)",
+  "weather.low0": "Day 1 low",
+  "weather.high0": "Day 1 high",
+  "weather.low1": "Day 2 low",
+  "weather.high1": "Day 2 high",
+  "weather.low2": "Day 3 low",
+  "weather.high2": "Day 3 high"
 }

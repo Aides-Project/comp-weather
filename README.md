@@ -72,9 +72,26 @@ separate approval.
 
 ## Development
 
-### Weather 1.1.0 (unreleased)
+### Weather 1.2.0 (unreleased)
 
-In the 1.1.0 development build, **Forecast location** is called
+The development build needs Aides 0.8.3 or later with `chatSummary:1`
+and Apple host capability v1. The signed 1.0.0 package is unchanged.
+
+After an authorized Open-Meteo read, the temporary Chat card shows the
+current temperature and unit, local forecast time and time zone, and
+three days of lows and highs. Day 1 is the first date in that forecast,
+even when you are reading a cached report. Check the source status and
+last check time before making plans. The card credits Open-Meteo under
+CC BY 4.0. It contains no coordinates and never polls. To see dates,
+wind and precipitation, open the View for the same connection if it is
+available. Expired or revoked access requires a fresh authorized read.
+
+The Apple Weather shortcut opens its native View only when you choose
+it. No Apple weather data is included in the card.
+
+### Choosing a source
+
+In this development build, **Forecast location** is called
 **Open-Meteo location**. Review existing bindings when upgrading.
 For **Apple Weather location**, choose an eligible Mac and enter the
 coordinates, IANA time zone (such as Asia/Shanghai) and temperature unit
@@ -100,9 +117,8 @@ the source expires, whichever comes first. Apple forecasts stay out of
 Chat, automations, scripts, datasets and package polling. See
 [WeatherKit terms, Attachment 8](https://developer.apple.com/support/terms/apple-developer-program-license-agreement/).
 
-Weather 1.1.0 requires Aides 0.8.1 with Apple host capability v1. Keep
-Weather 1.0.0 on earlier compatible hosts. Apple Weather requires eligible
-signed builds on both the selected Mac and the Mac displaying the forecast.
+Keep Weather 1.0.0 on earlier compatible hosts. Apple Weather requires
+eligible signed builds on both the selected Mac and the Mac displaying the forecast.
 Apple checks access when the selected Mac requests weather. Availability
 also depends on region, network and quota.
 
@@ -122,9 +138,9 @@ subscriptions.
 
 ### Reproduce the development checks
 
-Use Node 24.12 or newer and the matching Apple v1 component tools. During
-integration, set AIDES_COMPONENT_CLI to the absolute path of the candidate
-cli/index.mts to compare it with the pinned revision.
+Use Node 24.12 or newer. The pinned workflow predates chat cards. Set
+AIDES_COMPONENT_CLI to the absolute path of cli/index.mts from a reviewed
+checkout with chat and Apple v1 support until the workflow pin is updated.
 
 ~~~sh
 git clone https://github.com/Aides-Project/components.git .aides-tools

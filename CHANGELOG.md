@@ -2,10 +2,15 @@
 
 ## Unreleased
 
-Planned for 1.1.0.
+## 1.2.0
 
 ### Added
 
+- See the authorized Open-Meteo forecast in a temporary Chat card. Check
+  the location time zone, temperature unit, three days of lows and highs,
+  cache status, last check and source credit.
+- Open the Apple Weather View from Chat without sending Apple forecasts
+  to Chat or granting the Agent access.
 - Choose Apple Weather for a specific location on an eligible Mac. Its
   native View and Widget show attributed forecasts and available regional
   alerts. The selected Mac sends the coordinates to Apple.
@@ -24,8 +29,9 @@ Planned for 1.1.0.
 
 ### Upgrade
 
-- Use a host with Apple capability v1. Review existing bindings after
-  upgrading. No dataset migration or automatic source change is needed.
+- Use Aides 0.8.3 or later with chat cards and Apple capability v1.
+  Review existing bindings after upgrading. No dataset migration or
+  automatic source change is needed.
 
 ## 1.0.0
 

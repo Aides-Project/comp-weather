@@ -21,5 +21,10 @@
   ],
   "emptyState": "@l10n:apple.empty",
   "errorState": "@l10n:apple.error",
-  "accessibility": "@l10n:view.appleforecast.name"
+  "accessibility": "@l10n:view.appleforecast.name",
+  "chat": [
+    {
+      "mode": "entry"
+    }
+  ]
 }

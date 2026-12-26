@@ -82,6 +82,19 @@
               "label": "@l10n:weather.time"
             }
           }
+        },
+        {
+          "type": "stat",
+          "title": "@l10n:weather.timeZone",
+          "fields": [
+            "timeZone"
+          ],
+          "source": "forecast",
+          "columns": {
+            "timeZone": {
+              "label": "@l10n:weather.timeZone"
+            }
+          }
         }
       ]
     },
@@ -110,7 +123,7 @@
           "source": "forecast",
           "columns": {
             "low0": {
-              "label": "@l10n:weather.low"
+              "label": "@l10n:weather.low0"
             }
           }
         },
@@ -123,7 +136,7 @@
           "source": "forecast",
           "columns": {
             "high0": {
-              "label": "@l10n:weather.high"
+              "label": "@l10n:weather.high0"
             }
           }
         }
@@ -154,7 +167,7 @@
           "source": "forecast",
           "columns": {
             "low1": {
-              "label": "@l10n:weather.low"
+              "label": "@l10n:weather.low1"
             }
           }
         },
@@ -167,7 +180,7 @@
           "source": "forecast",
           "columns": {
             "high1": {
-              "label": "@l10n:weather.high"
+              "label": "@l10n:weather.high1"
             }
           }
         }
@@ -198,7 +211,7 @@
           "source": "forecast",
           "columns": {
             "low2": {
-              "label": "@l10n:weather.low"
+              "label": "@l10n:weather.low2"
             }
           }
         },
@@ -211,7 +224,7 @@
           "source": "forecast",
           "columns": {
             "high2": {
-              "label": "@l10n:weather.high"
+              "label": "@l10n:weather.high2"
             }
           }
         }
@@ -265,5 +278,27 @@
   ],
   "emptyState": "@l10n:weather.empty",
   "errorState": "@l10n:weather.error",
-  "accessibility": "@l10n:view.weather.name"
+  "accessibility": "@l10n:view.weather.name",
+  "chat": [
+    {
+      "mode": "summary",
+      "connector": "forecast",
+      "operation": "forecast",
+      "layout": "table",
+      "fields": [
+        "temp",
+        "unit",
+        "time",
+        "timeZone",
+        "low0",
+        "high0",
+        "low1",
+        "high1",
+        "low2",
+        "high2",
+        "fetchedAt",
+        "cacheState"
+      ]
+    }
+  ]
 }

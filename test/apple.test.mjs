@@ -7,7 +7,7 @@ import sample from './fixtures/apple.json' with {type:'json'}
 import fixtures from './fixtures/contracts-apple.json' with {type:'json'}
 
 test('only the native View and Widget can read the selected Apple Weather location', () => {
-  assert.equal(manifest.minAidesVersion,'0.8.1')
+  assert.equal(manifest.minAidesVersion,'0.8.3')
   assert.deepEqual(manifest.skills[0].requires,['connector:forecast'])
   assert.deepEqual(Object.keys(connector).sort(),['operations','resources'])
   assert.deepEqual(connector.resources,[{id:'apple',type:'resource'}])

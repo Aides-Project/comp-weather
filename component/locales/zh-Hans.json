@@ -9,7 +9,7 @@
   "weather.lon": "经度（−180 到 180）",
   "weather.unit": "温度单位",
   "weather.credit": "数据整理自 Open-Meteo · https://open-meteo.com/\nCC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
-  "weather.empty": "请在领域设置中选择 Open-Meteo 地点。免费接口仅限非商业用途。",
+  "weather.empty": "暂无预报。请检查领域设置中的 Open-Meteo 地点。免费接口仅限非商业用途。",
   "weather.error": "Open-Meteo 不可用，请检查网络和地点。如已触发限流，请稍后再试。",
   "weather.temp": "当前气温",
   "weather.rain": "降水量（毫米）",
@@ -96,5 +96,15 @@
   "connector.forecast.description": "工作区主机会将经纬度和温度单位发送给 Open-Meteo。此免费接口仅限非商业用途。",
   "skill.forecast.description": "查询选定的 Open-Meteo 地点。Apple 天气仅可在对应页面和小组件中查看。",
   "weather.coordinates": "请按十进制度数输入，南纬和西经用负数。无需开启定位服务。",
-  "weather.usage": "celsius 表示摄氏度（°C），fahrenheit 表示华氏度（°F）。Open-Meteo 按应用和 IP 地址共享限额，每日刷新需另行授权。"
+  "weather.usage": "celsius 表示摄氏度（°C），fahrenheit 表示华氏度（°F）。Open-Meteo 按应用和 IP 地址共享限额，每日刷新需另行授权。",
+  "weather.timeZone": "地点时区",
+  "ui.cacheState.live": "在线",
+  "ui.cacheState.cached": "缓存",
+  "ui.cacheState.stale": "已过时，刷新失败",
+  "weather.low0": "第1天最低气温",
+  "weather.high0": "第1天最高气温",
+  "weather.low1": "第2天最低气温",
+  "weather.high1": "第2天最高气温",
+  "weather.low2": "第3天最低气温",
+  "weather.high2": "第3天最高气温"
 }

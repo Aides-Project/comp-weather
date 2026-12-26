@@ -11,7 +11,7 @@ import apple from './fixtures/apple.json' with {type:'json'}
 
 test('three days and the current observation use only published forecast fields',()=>{
   const {execution} = connector.operations[0]
-  const data={current:{temperature_2m:18.2,wind_speed_10m:12.5,precipitation:0,time:'2026-06-05T12:15'},
+  const data={timezone:'Australia/Brisbane',current:{temperature_2m:18.2,wind_speed_10m:12.5,precipitation:0,time:'2026-06-05T12:15'},
     current_units:{temperature_2m:'°C'},daily:{temperature_2m_min:[9,10,11],temperature_2m_max:[22,23,24],
       time:['2026-06-05','2026-06-06','2026-06-07']}}
   for(const [key,path] of Object.entries(execution.map))
