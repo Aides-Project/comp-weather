@@ -138,9 +138,7 @@ subscriptions.
 
 ### Reproduce the development checks
 
-Use Node 24.12 or newer. The pinned workflow predates chat cards. Set
-AIDES_COMPONENT_CLI to the absolute path of cli/index.mts from a reviewed
-checkout with chat and Apple v1 support until the workflow pin is updated.
+Use Node.js 24.12 or later and the [pinned component tools](.github/workflows/check.yml) with `chatSummary` v1 support. Set `AIDES_COMPONENT_CLI` to the absolute path of `cli/index.mts` in that checkout.
 
 ~~~sh
 git clone https://github.com/Aides-Project/components.git .aides-tools
@@ -152,7 +150,7 @@ node --test test/*.test.mjs
 node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
 ~~~
 
-Use a disposable debug AidesServer and the [isolated developer flow](https://github.com/Aides-Project/components/blob/828107a216a45b46ed651277db66817246dd186d/docs/development.md#reproduce-an-isolated-installation)
+Use a disposable debug AidesServer and the [isolated developer flow](https://github.com/Aides-Project/components/blob/fb38dca1f923a86fb6eb452a2a873de701b58a26/docs/development.md#reproduce-an-isolated-installation)
 to test installation, upgrade and removal. Fixtures use synthetic data.
 Their URLs are placeholders. Offline previews exercise binding guidance
 only for Apple Weather. A trusted native result is required to view data.

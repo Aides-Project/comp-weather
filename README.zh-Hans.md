@@ -71,7 +71,7 @@ Apple 天气有独立的原生页面和小组件。页面提供当前天气、�
 
 ### 复现开发检查
 
-使用 Node.js 24.12 或更高版本，按[英文开发步骤](README.md#development)运行测试、打包和验包。现有工作流固定的工具尚不支持聊天卡片，请将 AIDES_COMPONENT_CLI 指向已核查且兼容新契约的本地 cli/index.mts。请在隔离的调试工作区测试安装、升级和移除。合成样例中的链接仅作占位，离线预览只展示 Apple 天气的绑定说明。
+使用 Node.js 24.12 或更高版本，按[英文开发步骤](README.md#development)运行测试、打包和验包。请将 AIDES_COMPONENT_CLI 指向工作流指定版本的 cli/index.mts。请在隔离的调试工作区测试安装、升级和移除。合成样例中的链接仅作占位，离线预览只展示 Apple 天气的绑定说明。
 
 ## 参与贡献 {#contributing}
 
