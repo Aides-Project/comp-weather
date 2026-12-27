@@ -22,5 +22,40 @@
   "emptyState": "@l10n:apple.empty",
   "errorState": "@l10n:apple.error",
   "accessibility": "@l10n:widget.applecurrent.name",
-  "target": "appleforecast"
+  "target": "appleforecast",
+  "size": "medium",
+  "widgetPresentation": {
+    "version": 1,
+    "variants": {
+      "small": {
+        "maxRows": 1
+      },
+      "medium": {
+        "maxRows": 3
+      },
+      "large": {
+        "maxRows": 6
+      }
+    },
+    "sample": {
+      "rows": [
+        {
+          "title": "@l10n:widget.applecurrent.sample.conditions.title",
+          "value": "@l10n:widget.applecurrent.sample.conditions.value"
+        },
+        {
+          "title": "@l10n:widget.applecurrent.sample.feels.title",
+          "value": "@l10n:widget.applecurrent.sample.feels.value"
+        },
+        {
+          "title": "@l10n:widget.applecurrent.sample.humidity.title",
+          "value": "@l10n:widget.applecurrent.sample.humidity.value"
+        },
+        {
+          "title": "@l10n:widget.applecurrent.sample.wind.title",
+          "value": "@l10n:widget.applecurrent.sample.wind.value"
+        }
+      ]
+    }
+  }
 }

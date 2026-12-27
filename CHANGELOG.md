@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+### Added
+
+- Preview Open-Meteo and Apple Weather widgets in three sizes. Each
+  preview uses offline examples in English and Simplified Chinese.
+
+### Upgrade
+
+- The development package requires Aides 0.8.6 or later for the
+  `connectors/` directory and `widgetPresentation:1`. Connections and
+  permissions remain unchanged.
+
 ## 1.2.0
 
 ### Added

@@ -74,8 +74,16 @@ separate approval.
 
 ### Weather 1.2.0 (unreleased)
 
-The development build needs Aides 0.8.6 or later with `chatSummary:1`
-and Apple host capability v1. The signed 1.0.0 package is unchanged.
+The development build needs Aides 0.8.6 or later with `chatSummary:1`,
+`widgetPresentation:1` and Apple host capability v1. The signed 1.0.0
+package is unchanged.
+
+In **Edit widgets**, preview **Open-Meteo now** or **Apple Weather now**
+in small (1×1), medium (2×1, default) or large (2×2). Open-Meteo shows
+a sample temperature and precipitation amount. Apple Weather shows
+sample conditions and a feels-like temperature. Both previews use
+fictional readings offline without accessing your location or accounts.
+Live forecasts still require a connection to the selected source.
 
 After an authorized Open-Meteo read, the temporary Chat card shows the
 current temperature and unit, local forecast time and time zone, and
@@ -138,7 +146,9 @@ subscriptions.
 
 ### Reproduce the development checks
 
-Use Node.js 24.12 or later and the [pinned component tools](.github/workflows/check.yml) with `chatSummary` v1 support. Set `AIDES_COMPONENT_CLI` to the absolute path of `cli/index.mts` in that checkout.
+Use Node.js 24.12 or later. Until the [workflow pin](.github/workflows/check.yml)
+supports `connectors/` and `widgetPresentation:1`, set `AIDES_COMPONENT_CLI`
+to the absolute path of `cli/index.mts` in a compatible local checkout.
 
 ~~~sh
 git clone https://github.com/Aides-Project/components.git .aides-tools
@@ -152,8 +162,8 @@ node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
 
 Use a disposable debug AidesServer and the [isolated developer flow](https://github.com/Aides-Project/components/blob/fb38dca1f923a86fb6eb452a2a873de701b58a26/docs/development.md#reproduce-an-isolated-installation)
 to test installation, upgrade and removal. Fixtures use synthetic data.
-Their URLs are placeholders. Offline previews exercise binding guidance
-only for Apple Weather. A trusted native result is required to view data.
+Their URLs are placeholders. Offline Apple Weather View previews show binding guidance. Live Apple
+Weather data requires a trusted native result.
 
 ## Contributing
 

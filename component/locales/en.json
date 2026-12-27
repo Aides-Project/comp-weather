@@ -106,5 +106,21 @@
   "weather.low1": "Day 2 low",
   "weather.high1": "Day 2 high",
   "weather.low2": "Day 3 low",
-  "weather.high2": "Day 3 high"
+  "weather.high2": "Day 3 high",
+  "widget.current.sample.temperature.title": "Temperature",
+  "widget.current.sample.temperature.value": "18 °C",
+  "widget.current.sample.rain.title": "Precipitation",
+  "widget.current.sample.rain.value": "1.2 mm",
+  "widget.current.sample.checked.title": "Checked",
+  "widget.current.sample.checked.value": "14:15",
+  "widget.current.sample.status.title": "Source status",
+  "widget.current.sample.status.value": "Cached",
+  "widget.applecurrent.sample.conditions.title": "Partly cloudy",
+  "widget.applecurrent.sample.conditions.value": "24 °C",
+  "widget.applecurrent.sample.feels.title": "Feels like",
+  "widget.applecurrent.sample.feels.value": "26 °C",
+  "widget.applecurrent.sample.humidity.title": "Humidity",
+  "widget.applecurrent.sample.humidity.value": "64%",
+  "widget.applecurrent.sample.wind.title": "Wind",
+  "widget.applecurrent.sample.wind.value": "12 km/h"
 }

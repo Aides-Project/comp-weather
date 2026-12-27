@@ -106,5 +106,21 @@
   "weather.low1": "第2天最低气温",
   "weather.high1": "第2天最高气温",
   "weather.low2": "第3天最低气温",
-  "weather.high2": "第3天最高气温"
+  "weather.high2": "第3天最高气温",
+  "widget.current.sample.temperature.title": "气温",
+  "widget.current.sample.temperature.value": "18 °C",
+  "widget.current.sample.rain.title": "降水量",
+  "widget.current.sample.rain.value": "1.2 毫米",
+  "widget.current.sample.checked.title": "检查时间",
+  "widget.current.sample.checked.value": "14:15",
+  "widget.current.sample.status.title": "来源状态",
+  "widget.current.sample.status.value": "缓存",
+  "widget.applecurrent.sample.conditions.title": "局部多云",
+  "widget.applecurrent.sample.conditions.value": "24 °C",
+  "widget.applecurrent.sample.feels.title": "体感温度",
+  "widget.applecurrent.sample.feels.value": "26 °C",
+  "widget.applecurrent.sample.humidity.title": "湿度",
+  "widget.applecurrent.sample.humidity.value": "64%",
+  "widget.applecurrent.sample.wind.title": "风速",
+  "widget.applecurrent.sample.wind.value": "12 千米/时"
 }

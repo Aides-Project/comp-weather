@@ -39,3 +39,35 @@ test('both languages distinguish sources, hazards, missing data and all WeatherK
       assert.match(locale[key],/Apple/)
   }
 })
+
+test('weather previews show source-specific examples with units at all three sizes in both languages', async () => {
+  for(const entry of manifest.widgets) {
+    const {default:page}=await import('../component/'+entry.entry,{with:{type:'json'}})
+    assert.equal(page.size,'medium')
+    const {version,variants,sample}=page.widgetPresentation
+    assert.equal(version,1)
+    assert.deepEqual(variants,{small:{maxRows:1},medium:{maxRows:3},large:{maxRows:6}})
+    for(const locale of [en,zh]) {
+      const rows=sample.rows.map(row=>{
+        assert.deepEqual(Object.keys(row).sort(),['title','value'])
+        for(const key of Object.values(row)) {
+          assert.ok(key.startsWith('@l10n:widget.'+entry.id+'.sample.'))
+          assert.ok(locale[key.slice(6)]?.trim())
+        }
+        return locale[row.value.slice(6)]
+      })
+      assert.equal(rows.length,4)
+      assert.match(rows[0],/^\d+ °[CF]$/)
+      if(entry.id==='current') {
+        assert.match(rows[1],/ (mm|毫米)$/)
+        assert.match(rows[2],/^\d\d:\d\d$/)
+        assert.equal(rows[3],locale['ui.cacheState.cached'])
+      } else {
+        assert.equal(entry.id,'applecurrent')
+        assert.match(rows[1],/ °[CF]$/)
+        assert.match(rows[2],/%$/)
+        assert.match(rows[3],/ (km\/h|千米\/时)$/)
+      }
+    }
+  }
+})
