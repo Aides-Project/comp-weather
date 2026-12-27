@@ -74,7 +74,7 @@ separate approval.
 
 ### Weather 1.2.0 (unreleased)
 
-The development build needs Aides 0.8.3 or later with `chatSummary:1`
+The development build needs Aides 0.8.6 or later with `chatSummary:1`
 and Apple host capability v1. The signed 1.0.0 package is unchanged.
 
 After an authorized Open-Meteo read, the temporary Chat card shows the

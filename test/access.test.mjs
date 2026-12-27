@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import connector from '../component/connector/forecast.json' with {type:'json'}
+import connector from '../component/connectors/forecast.json' with {type:'json'}
 import fixtures from './fixtures/contracts.json' with {type:'json'}
 test('parameters come exclusively from the selected location and service constants',()=>{
   const [op] = connector.operations

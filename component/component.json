@@ -4,19 +4,19 @@
   "name": "Weather",
   "license": "MIT",
   "version": "1.2.0",
-  "minAidesVersion": "0.8.3",
+  "minAidesVersion": "0.8.6",
   "description": "Choose a source for each location. Open-Meteo is for noncommercial use. Apple Weather requires an eligible Mac.",
   "connectors": [
     {
       "id": "forecast",
       "name": "Open-Meteo location",
-      "entry": "connector/forecast.json",
+      "entry": "connectors/forecast.json",
       "description": "The workspace host sends your coordinates and temperature unit to Open-Meteo. This free endpoint is for noncommercial use only."
     },
     {
       "id": "apple",
       "name": "Apple Weather location",
-      "entry": "connector/apple.json",
+      "entry": "connectors/apple.json",
       "description": "Choose a Mac running a WeatherKit-enabled build of Aides. Enter coordinates, time zone and temperature unit there. The Mac sends the coordinates to Apple."
     }
   ],

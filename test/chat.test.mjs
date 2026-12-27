@@ -6,7 +6,7 @@ import {join} from 'node:path'
 import {test} from 'node:test'
 import view from '../component/views/weather.json' with {type:'json'}
 import appleView from '../component/views/appleforecast.json' with {type:'json'}
-import forecast from '../component/connector/forecast.json' with {type:'json'}
+import forecast from '../component/connectors/forecast.json' with {type:'json'}
 import sample from './fixtures/preview.json' with {type:'json'}
 import apple from './fixtures/apple.json' with {type:'json'}
 import en from '../component/locales/en.json' with {type:'json'}

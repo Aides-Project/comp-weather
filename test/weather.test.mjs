@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import connector from '../component/connector/forecast.json' with {type:'json'}
+import connector from '../component/connectors/forecast.json' with {type:'json'}
 import view from '../component/views/weather.json' with {type:'json'}
 import widget from '../component/widgets/current.json' with {type:'json'}
 import sample from './fixtures/preview.json' with {type:'json'}
